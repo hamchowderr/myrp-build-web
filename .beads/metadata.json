@@ -2,7 +2,7 @@
   "database": "dolt",
   "backend": "dolt",
   "dolt_mode": "server",
-  "dolt_database": "myrp_web",
-  "project_id": "2c388810-fc52-4bd6-9f86-946496414cdf",
+  "dolt_database": "myrp_build_web",
+  "project_id": "f3fb7d15-969c-43aa-8993-42d245848ba4",
   "global_dolt_database": "beads_global"
 }
