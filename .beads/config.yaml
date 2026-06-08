@@ -56,4 +56,4 @@
 
 dolt.shared-server: true
 
-sync.remote: "chowderr/myrp_web"
+# sync.remote: "chowderr/myrp_web"
