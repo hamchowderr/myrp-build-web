@@ -1,0 +1,8 @@
+{
+  "database": "dolt",
+  "backend": "dolt",
+  "dolt_mode": "server",
+  "dolt_database": "myrp_web",
+  "project_id": "2c388810-fc52-4bd6-9f86-946496414cdf",
+  "global_dolt_database": "beads_global"
+}
