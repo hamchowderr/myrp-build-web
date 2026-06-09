@@ -1,0 +1,19 @@
+{
+  "title": "Documentation",
+  "pages": [
+    "index",
+    "installation",
+    "first-generation",
+    "writing-prompts",
+    "capabilities",
+    "iterating",
+    "your-server",
+    "database",
+    "going-live",
+    "troubleshooting",
+    "faq",
+    "plans-usage",
+    "privacy",
+    "responsible-use"
+  ]
+}
