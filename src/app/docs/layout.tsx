@@ -1,48 +1,42 @@
-import Link from "next/link";
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
+import { DocsLayout } from "fumadocs-ui/layouts/docs";
+import { RootProvider } from "fumadocs-ui/provider/next";
 
-import { siteConfig } from "@/lib/site";
-import { docsNav } from "./nav";
+import { source } from "@/lib/source";
+import { baseOptions } from "@/lib/layout.shared";
 import { DocsViewTracker } from "./docs-view-tracker";
 
-export default function DocsLayout({ children }: { children: ReactNode }) {
-  return (
-    <div className="mx-auto max-w-6xl px-4 sm:px-6 py-12">
-      <DocsViewTracker />
-      <div className="flex flex-col gap-10 md:flex-row md:gap-12">
-        {/* Sidebar — hidden on mobile */}
-        <aside className="hidden md:block md:w-56 md:shrink-0">
-          <nav className="sticky top-24 space-y-1">
-            <p className="mb-3 px-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-              Documentation
-            </p>
-            {docsNav.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                className="block rounded-md px-2 py-1.5 text-sm text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
-              >
-                {item.title}
-              </Link>
-            ))}
-            <div className="mt-6 border-t pt-4 px-2">
-              <a
-                href={siteConfig.discordUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-sm font-medium text-primary underline-offset-4 hover:underline"
-              >
-                Need help? Join Discord
-              </a>
-            </div>
-          </nav>
-        </aside>
+// Fumadocs' stock DocsLayout grid centers the WHOLE block (incl. sidebar) with
+// `1fr` gutter columns, and relies on the sidebar's `bg-fd-card` bleeding across
+// the left gutter as the visual anchor. On a wide screen that makes the sidebar
+// card enormous (left gutter + 268px) with the nav floating at its right edge.
+// Override only the COLUMN track via the documented `containerProps`: leading
+// gutter 0 (sidebar flush-left at its natural 268px), main `1fr` (the #nd-page
+// article is already `max-w-[900px] mx-auto`, so it stays centred and
+// readable), trailing gutter 0 (TOC flush-right). The row/area template is
+// copied verbatim from fumadocs-ui 16.9 (layouts/docs/slots/container) so only
+// the columns change; `var(--fd-sidebar-col)` keeps the collapse behaviour.
+const docsGrid: CSSProperties = {
+  gridTemplate: `"sidebar sidebar header toc toc"
+"sidebar sidebar toc-popover toc toc"
+"sidebar sidebar main toc toc" 1fr / 0 var(--fd-sidebar-col) minmax(0, 1fr) var(--fd-toc-width) 0`,
+};
 
-        {/* Content */}
-        <main className="min-w-0 flex-1">
-          <article className="max-w-3xl">{children}</article>
-        </main>
-      </div>
-    </div>
+// RootProvider is scoped to /docs (not the root layout) so it doesn't collide
+// with the site's own theming. next-themes owns light/dark globally, so
+// Fumadocs' theme manager is disabled. Search has no backend wired yet, so the
+// search box is disabled rather than shown as a dead control.
+export default function DocsRouteLayout({ children }: { children: ReactNode }) {
+  return (
+    <RootProvider theme={{ enabled: false }} search={{ enabled: false }}>
+      <DocsLayout
+        tree={source.getPageTree()}
+        {...baseOptions()}
+        containerProps={{ style: docsGrid }}
+      >
+        <DocsViewTracker />
+        {children}
+      </DocsLayout>
+    </RootProvider>
   );
 }

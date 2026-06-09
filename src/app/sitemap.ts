@@ -1,15 +1,14 @@
 import type { MetadataRoute } from "next";
 
 import { siteConfig } from "@/lib/site";
-import { docsNav } from "@/app/docs/nav";
-import { posts } from "@/app/blog/posts";
+import { source } from "@/lib/source";
+import { posts } from "@/app/(site)/blog/posts";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = siteConfig.url;
 
   const staticRoutes: { path: string; priority: number }[] = [
     { path: "/", priority: 1 },
-    { path: "/pricing", priority: 0.9 },
     { path: "/download", priority: 0.9 },
     { path: "/docs", priority: 0.7 },
     { path: "/blog", priority: 0.6 },
@@ -23,10 +22,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: r.priority,
   }));
 
-  const docsEntries: MetadataRoute.Sitemap = docsNav
-    .filter((d) => d.href !== "/docs")
-    .map((d) => ({
-      url: `${base}${d.href}`,
+  const docsEntries: MetadataRoute.Sitemap = source
+    .getPages()
+    .filter((p) => p.url !== "/docs")
+    .map((p) => ({
+      url: `${base}${p.url}`,
       changeFrequency: "monthly",
       priority: 0.6,
     }));
