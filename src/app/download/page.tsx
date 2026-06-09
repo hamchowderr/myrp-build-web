@@ -44,11 +44,11 @@ export default function DownloadPage() {
   return (
     <>
       {/* Hero */}
-      <section className="relative overflow-hidden border-b">
-        <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(60%_50%_at_50%_0%,color-mix(in_oklch,var(--color-primary)_18%,transparent),transparent)]" />
+      <section className="relative overflow-hidden border-b border-border/60 bg-dusk scanlines">
+        <div className="absolute inset-0 -z-10 bg-grid opacity-30" />
         <div className="mx-auto flex max-w-4xl flex-col items-center px-4 py-20 text-center sm:px-6 sm:py-24">
-          <h1 className="max-w-3xl text-balance text-3xl font-bold tracking-tight sm:text-5xl">
-            Download {siteConfig.name}
+          <h1 className="max-w-3xl text-balance font-display text-4xl sm:text-6xl">
+            Download <span className="text-primary">{siteConfig.name}</span>
           </h1>
           <p className="mt-6 max-w-2xl text-pretty text-lg text-muted-foreground">
             Describe it. Get a working ox_overextended resource on your server —
@@ -64,7 +64,7 @@ export default function DownloadPage() {
       <section className="border-b py-16 sm:py-20">
         <div className="mx-auto max-w-4xl px-4 sm:px-6">
           <div className="mb-10 text-center">
-            <h2 className="text-3xl font-bold tracking-tight">What to expect</h2>
+            <h2 className="font-display text-3xl sm:text-4xl">What to expect</h2>
             <p className="mx-auto mt-3 max-w-xl text-muted-foreground">
               From install to a running resource in four steps.
             </p>
@@ -108,7 +108,7 @@ export default function DownloadPage() {
       {/* CTA */}
       <section className="py-16 sm:py-20">
         <div className="mx-auto max-w-3xl px-4 text-center sm:px-6">
-          <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
+          <h2 className="font-display text-3xl sm:text-4xl">
             Need a hand getting set up?
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-muted-foreground">

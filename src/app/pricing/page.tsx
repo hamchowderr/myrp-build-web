@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { Info } from "lucide-react";
 
 import { plans } from "@/data/plans";
-import { Badge } from "@/components/ui/badge";
 import {
   Accordion,
   AccordionItem,
@@ -43,20 +42,21 @@ export default function PricingPage() {
       <PricingViewTracker />
 
       {/* Header */}
-      <section className="border-b py-20">
+      <section className="relative overflow-hidden border-b border-border/60 bg-dusk py-20 scanlines sm:py-24">
+        <div className="absolute inset-0 -z-10 bg-grid opacity-30" />
         <div className="mx-auto max-w-6xl px-4 text-center sm:px-6">
-          <Badge variant="outline" className="mb-6">
-            Start free · Scale when you ship
-          </Badge>
-          <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
-            Simple pricing, one builder
+          <h1 className="font-display text-4xl sm:text-6xl">
+            Start free.{" "}
+            <span className="text-primary [text-shadow:0_0_36px_color-mix(in_oklch,var(--primary)_55%,transparent)]">
+              Scale when you ship.
+            </span>
           </h1>
-          <p className="mx-auto mt-4 max-w-2xl text-pretty text-muted-foreground">
+          <p className="mx-auto mt-5 max-w-2xl text-pretty text-muted-foreground">
             Every tier ships the exact same ox-native builder. The only thing
             that changes is how many resources you can generate each month.
           </p>
 
-          <p className="mx-auto mt-6 flex max-w-xl items-center justify-center gap-2 rounded-lg border bg-muted/40 px-4 py-3 text-sm text-muted-foreground">
+          <p className="mx-auto mt-6 flex max-w-xl items-center justify-center gap-2 rounded-lg border border-border/70 bg-surface/50 px-4 py-3 text-sm text-muted-foreground">
             <Info className="size-4 shrink-0 text-primary" aria-hidden="true" />
             Subscribe inside the app — the website never processes payments.
           </p>
@@ -79,7 +79,7 @@ export default function PricingPage() {
       <section className="py-20">
         <div className="mx-auto max-w-3xl px-4 sm:px-6">
           <div className="mb-10 text-center">
-            <h2 className="text-3xl font-bold tracking-tight">
+            <h2 className="font-display text-3xl sm:text-4xl">
               Frequently asked questions
             </h2>
           </div>

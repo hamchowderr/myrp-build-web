@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Terminal, MessageCircle } from "lucide-react";
+import { MessageCircle } from "lucide-react";
 
 import { siteConfig } from "@/lib/site";
 import { NewsletterForm } from "@/components/newsletter-form";
@@ -34,15 +34,18 @@ const footerNav = [
 
 export function SiteFooter() {
   return (
-    <footer className="border-t bg-muted/30">
+    <footer className="relative border-t border-border/60 bg-surface/20">
+      <div className="absolute inset-x-0 top-0 h-px rule-neon opacity-50" />
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
         <div className="grid gap-10 lg:grid-cols-[1.5fr_2fr]">
           <div className="space-y-4">
-            <Link href="/" className="flex items-center gap-2 font-semibold">
-              <span className="flex size-7 items-center justify-center rounded-md bg-primary text-primary-foreground">
-                <Terminal className="size-4" />
+            <Link href="/" className="flex items-center gap-2.5">
+              <span className="flex size-7 items-center justify-center rounded-md bg-primary font-mono text-sm font-bold text-primary-foreground glow-cyan">
+                {">_"}
               </span>
-              <span className="tracking-tight">{siteConfig.name}</span>
+              <span className="font-mono text-[15px] font-semibold tracking-tight">
+                myRP<span className="text-primary">.build</span>
+              </span>
             </Link>
             <p className="max-w-xs text-sm text-muted-foreground">
               The ox-native FiveM resource builder. Get the GTA-6 RP build window
