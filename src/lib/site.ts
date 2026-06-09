@@ -4,12 +4,10 @@
  */
 export const siteConfig = {
   name: "myRP.build",
-  // The product one-liner — derived from the app's purpose (an ox_overextended
-  // resource builder that writes straight to your server). Keep in sync with the
-  // app's positioning.
-  tagline: "Describe it. Get a working ox resource on your server.",
+  // Plain-language positioning for newcomers (keeps "FiveM" for findability).
+  tagline: "Build your own GTA-style roleplay server, just by describing it.",
   description:
-    "myRP.build is a desktop app that turns plain-English prompts into production-ready ox_overextended FiveM resources — written straight to your server. No copy-paste, no wrong framework, no boilerplate.",
+    "myRP.build is a Windows app that builds your GTA-style roleplay server for you. Describe what you want — shops, jobs, cars, gangs — and it adds it straight to your FiveM server. No coding required.",
   url: "https://myrp.build",
   ogImageAlt: "myRP.build — the ox-native FiveM resource builder",
 
@@ -18,10 +16,11 @@ export const siteConfig = {
   downloadUrl: "https://github.com/hamchowderr/myrp-build/releases/latest",
   platformNote: "Windows 10/11 · 64-bit",
 
-  // TODO(open-question: community links) — confirm the real invite/handles.
-  discordUrl: "https://discord.gg/myrpbuild",
+  // TODO(open-question: community links) — confirm the real handles.
+  discordUrl: "https://discord.gg/zZedmgxHvP",
   twitterUrl: "https://x.com/myrpbuild",
   twitterHandle: "@myrpbuild",
+  instagramUrl: "https://instagram.com/myrpbuild",
   youtubeUrl: "https://youtube.com/@myrpbuild",
   githubUrl: "https://github.com/hamchowderr/myrp-build",
 
@@ -33,10 +32,9 @@ export const siteConfig = {
 } as const;
 
 export const mainNav = [
-  { title: "Features", href: "/#features" },
-  { title: "Pricing", href: "/pricing" },
+  { title: "How it works", href: "/#demo" },
+  { title: "Pricing", href: "/#pricing" },
   { title: "Docs", href: "/docs" },
-  { title: "Download", href: "/download" },
 ] as const;
 
 export type SiteConfig = typeof siteConfig;

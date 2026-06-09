@@ -1,26 +1,17 @@
 import Link from "next/link";
-import { MessageCircle } from "lucide-react";
 
 import { siteConfig } from "@/lib/site";
 import { NewsletterForm } from "@/components/newsletter-form";
-import { DiscordLink } from "@/components/download-button";
+import { SocialLinks } from "@/components/social-icons";
 
 const footerNav = [
   {
     title: "Product",
     links: [
-      { title: "Features", href: "/#features" },
-      { title: "Pricing", href: "/pricing" },
+      { title: "How it works", href: "/#demo" },
+      { title: "Pricing", href: "/#pricing" },
       { title: "Download", href: "/download" },
       { title: "Docs", href: "/docs" },
-    ],
-  },
-  {
-    title: "Community",
-    links: [
-      { title: "Discord", href: siteConfig.discordUrl, external: true },
-      { title: "YouTube", href: siteConfig.youtubeUrl, external: true },
-      { title: "X / Twitter", href: siteConfig.twitterUrl, external: true },
     ],
   },
   {
@@ -48,40 +39,26 @@ export function SiteFooter() {
               </span>
             </Link>
             <p className="max-w-xs text-sm text-muted-foreground">
-              The ox-native FiveM resource builder. Get the GTA-6 RP build window
-              updates straight to your inbox.
+              Build your own GTA-style roleplay server, just by describing it.
+              Get news and tips straight to your inbox.
             </p>
             <NewsletterForm />
-            <DiscordLink className="inline-flex items-center gap-2 text-sm font-medium text-foreground hover:text-primary">
-              <MessageCircle className="size-4" />
-              Join the Discord
-            </DiscordLink>
+            <SocialLinks className="pt-1" />
           </div>
 
-          <div className="grid grid-cols-2 gap-8 sm:grid-cols-3">
+          <div className="grid grid-cols-2 gap-8">
             {footerNav.map((group) => (
               <div key={group.title}>
                 <h3 className="mb-3 text-sm font-semibold">{group.title}</h3>
                 <ul className="space-y-2">
                   {group.links.map((link) => (
                     <li key={link.title}>
-                      {"external" in link && link.external ? (
-                        <a
-                          href={link.href}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="text-sm text-muted-foreground transition-colors hover:text-foreground"
-                        >
-                          {link.title}
-                        </a>
-                      ) : (
-                        <Link
-                          href={link.href}
-                          className="text-sm text-muted-foreground transition-colors hover:text-foreground"
-                        >
-                          {link.title}
-                        </Link>
-                      )}
+                      <Link
+                        href={link.href}
+                        className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+                      >
+                        {link.title}
+                      </Link>
                     </li>
                   ))}
                 </ul>

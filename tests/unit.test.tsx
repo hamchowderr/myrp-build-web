@@ -21,8 +21,9 @@ describe("siteConfig", () => {
   });
   it("main nav points at real routes", () => {
     const hrefs = mainNav.map((n) => n.href);
-    expect(hrefs).toContain("/pricing");
-    expect(hrefs).toContain("/download");
+    // One-pager: pricing is an on-page anchor; Download is the header button.
+    expect(hrefs).toContain("/#demo");
+    expect(hrefs).toContain("/#pricing");
     expect(hrefs).toContain("/docs");
   });
 });

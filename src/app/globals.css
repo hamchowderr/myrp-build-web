@@ -7,8 +7,10 @@
  * makes it Los Santos at night. See DESIGN.md.
  */
 
-:root {
+:root,
+.dark {
   --radius: 0.625rem;
+  color-scheme: dark;
 
   /* surfaces — near-black charcoal with a faint blue cast */
   --background: oklch(0.16 0.015 264);
@@ -49,6 +51,45 @@
   --chart-3: oklch(0.78 0.17 55);
   --chart-4: oklch(0.7 0.16 150);
   --chart-5: oklch(0.66 0.2 300);
+}
+
+/*
+ * Light mode — "Los Santos by Day". Clean light surfaces, a deeper cyan that
+ * stays legible on white, and the same magenta→sunset accents used sparingly
+ * for glows/rules. Photographic hero/CTA bands stay dark via a local .dark.
+ */
+.light {
+  color-scheme: light;
+
+  --background: oklch(0.985 0.003 250);
+  --surface: oklch(0.965 0.005 250);
+  --surface-2: oklch(0.94 0.008 250);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.21 0.02 264);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.21 0.02 264);
+
+  --foreground: oklch(0.21 0.02 264);
+  --muted: oklch(0.95 0.006 250);
+  --muted-foreground: oklch(0.47 0.02 255);
+
+  --primary: oklch(0.55 0.13 207);
+  --primary-foreground: oklch(0.99 0.005 250);
+
+  --secondary: oklch(0.95 0.006 250);
+  --secondary-foreground: oklch(0.21 0.02 264);
+  --accent: oklch(0.93 0.01 250);
+  --accent-foreground: oklch(0.21 0.02 264);
+
+  --neon-magenta: oklch(0.6 0.24 8);
+  --neon-sunset: oklch(0.72 0.17 55);
+
+  --destructive: oklch(0.58 0.22 18);
+  --destructive-foreground: oklch(0.99 0.01 250);
+
+  --border: oklch(0.9 0.008 255);
+  --input: oklch(0.92 0.008 255);
+  --ring: oklch(0.55 0.13 207);
 }
 
 @theme inline {
@@ -122,9 +163,6 @@
   * {
     border-color: var(--color-border);
     outline-color: color-mix(in oklch, var(--color-ring) 50%, transparent);
-  }
-  html {
-    color-scheme: dark;
   }
   body {
     background-color: var(--color-background);
@@ -203,6 +241,89 @@
     font-weight: 400;
     letter-spacing: -0.01em;
     text-transform: uppercase;
+  }
+}
+
+/* ── Imagery motion ───────────────────────────────────────── */
+@keyframes ken-burns {
+  0% { transform: scale(1.06) translate3d(0, 0, 0); }
+  100% { transform: scale(1.2) translate3d(-2%, -2.5%, 0); }
+}
+@keyframes reveal-in {
+  from { opacity: 0; transform: translateY(28px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes reveal-wipe {
+  from { opacity: 0; clip-path: inset(0 0 100% 0); transform: translateY(20px); }
+  to { opacity: 1; clip-path: inset(0 0 0 0); transform: none; }
+}
+@keyframes parallax-up {
+  to { transform: translateY(-14%); }
+}
+@keyframes twinkle {
+  0%, 100% { opacity: 0.12; transform: scale(0.7); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+@keyframes bloom-drift {
+  0% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(var(--dx, 24px), var(--dy, -18px), 0); }
+  100% { transform: translate3d(0, 0, 0); }
+}
+@keyframes streak {
+  0% { transform: translateX(-120%); opacity: 0; }
+  10% { opacity: 0.7; }
+  90% { opacity: 0.7; }
+  100% { transform: translateX(120%); opacity: 0; }
+}
+
+@layer components {
+  /* slow cinematic zoom/pan — always-on, killed under reduced motion below */
+  .ken-burns {
+    animation: ken-burns 26s ease-in-out infinite alternate;
+    will-change: transform;
+  }
+  /* tilt-card: JS sets --rx/--ry/--mx/--my; CSS does the rest */
+  .tilt {
+    transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    transition: transform 0.3s ease-out;
+    transform-style: preserve-3d;
+  }
+  .tilt-glare {
+    background: radial-gradient(
+      circle at var(--mx, 50%) var(--my, 50%),
+      color-mix(in oklch, var(--primary) 35%, transparent),
+      transparent 55%
+    );
+    opacity: 0;
+    transition: opacity 0.3s ease-out;
+  }
+  .tilt:hover .tilt-glare {
+    opacity: 1;
+  }
+}
+
+/* Scroll-driven reveals + parallax — progressive enhancement. When the browser
+   lacks scroll-driven animations (or the user prefers reduced motion), content
+   simply stays visible. Never gates content behind JS. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: reveal-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 28%;
+    }
+    .reveal-wipe {
+      animation: reveal-wipe linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 32%;
+    }
+  }
+  @supports (animation-timeline: scroll()) {
+    .parallax-up {
+      animation: parallax-up linear both;
+      animation-timeline: scroll(root);
+      will-change: transform;
+    }
   }
 }
 

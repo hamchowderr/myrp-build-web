@@ -1,19 +1,29 @@
 import { Check } from "lucide-react";
 
 import { plans } from "@/data/plans";
+import type { Plan } from "@/data/types";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { DownloadButton } from "@/components/download-button";
 import { cn } from "@/lib/utils";
 
-// Shared, source-truthful capabilities. Every tier ships the same builder —
-// the only differentiator is the monthly generation count (from plans.ts).
+// Every tier ships the same builder — the only difference is how many things
+// you can build per month (count comes from plans.ts).
 const SHARED_FEATURES = [
-  "ox_overextended resources written straight to your server",
-  "All ox modules — ox_core, ox_inventory, ox_target, ox_lib, oxmysql",
-  "Server-authoritative logic with validated events",
-  "Correct fxmanifest.lua and cfx.re build standards",
+  "Build anything — shops, jobs, cars, gangs, and more",
+  "Added straight into your game, ready to play",
+  "No coding and no setup on your end",
+  "Made to work the first time, every time",
 ] as const;
+
+// Audience framing per tier (presentation only — keeps generated data pure).
+// A plan belongs to a workspace, so a team on one plan shares its build pool.
+const BEST_FOR: Record<Plan["id"], string> = {
+  free: "Trying it out",
+  starter: "Solo builders",
+  pro: "Active developers",
+  studio: "Studios & teams",
+};
 
 export function PricingTable() {
   return (
@@ -33,9 +43,12 @@ export function PricingTable() {
             </div>
 
             <div>
-              <p className="text-3xl font-bold tracking-tight">{plan.price}</p>
+              <p className="font-mono text-[11px] uppercase tracking-wider text-primary">
+                {BEST_FOR[plan.id]}
+              </p>
+              <p className="mt-2 text-3xl font-bold tracking-tight">{plan.price}</p>
               <p className="mt-1 text-sm text-muted-foreground">
-                {plan.gensLabel} / month
+                {plan.monthlyGenerations} builds a month
               </p>
             </div>
 

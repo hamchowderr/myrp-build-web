@@ -1,13 +1,22 @@
 "use client";
 
 import * as React from "react";
-import { Download } from "lucide-react";
 
 import { Button, buttonVariants } from "@/components/ui/button";
 import { siteConfig } from "@/lib/site";
 import { track } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 import type { VariantProps } from "class-variance-authority";
+
+// Windows logo (Simple Icons glyph, 24×24, currentColor) — the proper mark for
+// a Windows download CTA, in place of a generic download arrow.
+function WindowsIcon(props: React.SVGProps<SVGSVGElement>) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" {...props}>
+      <path d="M0 3.449L9.75 2.1v9.451H0m10.949-9.602L24 0v11.4H10.949M0 12.6h9.75v9.451L0 20.699M10.949 12.6H24V24l-12.9-1.801" />
+    </svg>
+  );
+}
 
 type Props = {
   className?: string;
@@ -29,7 +38,7 @@ export function DownloadButton({
         onClick={() => track("download_click", { source: "cta" })}
         rel="noopener"
       >
-        {showIcon && <Download />}
+        {showIcon && <WindowsIcon className="size-4" />}
         {children ?? "Download for Windows"}
       </a>
     </Button>

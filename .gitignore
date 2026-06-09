@@ -49,3 +49,4 @@ next-env.d.ts
 .beads-credential-key
 
 .vercel
+.imgtmp/
