@@ -9,6 +9,18 @@ import {
   ChevronDown,
   CornerDownLeft,
   Undo2,
+  Droplets,
+  Warehouse,
+  Briefcase,
+  Skull,
+  Pill,
+  PersonStanding,
+  Car,
+  Landmark,
+  Lock,
+  Fuel,
+  Store,
+  type LucideIcon,
 } from "lucide-react";
 
 import type { Example } from "@/data/types";
@@ -29,6 +41,23 @@ const CHIP_COLORS = [
   { base: "border-orange-500/30 text-orange-300/80", active: "border-orange-400/70 bg-orange-500/15 text-orange-200" },
   { base: "border-fuchsia-500/30 text-fuchsia-300/80", active: "border-fuchsia-400/70 bg-fuchsia-500/15 text-fuchsia-200" },
 ] as const;
+
+// Per-example icon for the switcher chips, keyed by slug. Each icon inherits
+// its chip's accent text color (from CHIP_COLORS), so it stays in sync with the
+// active/inactive states automatically.
+const EXAMPLE_ICONS: Record<string, LucideIcon> = {
+  carwash: Droplets,
+  garage: Warehouse,
+  job: Briefcase,
+  gang: Skull,
+  "drug-stash": Pill,
+  "npc-pack": PersonStanding,
+  "vehicle-spawner": Car,
+  "ox-banking": Landmark,
+  "ox-doorlock": Lock,
+  "ox-fuel": Fuel,
+  business: Store,
+};
 
 // The real ox resource layout the app writes (matches the app's <file_layout>).
 function fileList(slug: string): string[] {
@@ -244,6 +273,7 @@ export function ChatDemo({ examples }: { examples: Example[] }) {
       <div className="mt-4 flex flex-wrap justify-center gap-2">
         {examples.slice(0, 8).map((ex, i) => {
           const c = CHIP_COLORS[i % CHIP_COLORS.length];
+          const Icon = EXAMPLE_ICONS[ex.slug];
           return (
             <button
               key={ex.slug}
@@ -253,10 +283,11 @@ export function ChatDemo({ examples }: { examples: Example[] }) {
                 setActive(i);
               }}
               className={cn(
-                "rounded-full border px-3 py-1 text-xs font-medium transition-colors",
+                "inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium transition-colors",
                 i === active ? c.active : cn(c.base, "hover:bg-surface/40")
               )}
             >
+              {Icon && <Icon className="size-3.5 shrink-0" aria-hidden="true" />}
               {ex.title}
             </button>
           );
