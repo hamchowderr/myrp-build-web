@@ -48,6 +48,23 @@ function usePlatform(): Platform {
 export function PlatformAwareDownload({ className }: { className?: string }) {
   const platform = usePlatform();
 
+  // Pre-launch: no installer yet. Show a coming-soon state that routes to
+  // Discord (the DownloadButton handles the link) instead of OS detection.
+  if (siteConfig.comingSoon) {
+    return (
+      <div className={cn("flex flex-col items-center gap-4", className)}>
+        <span className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-xs font-medium uppercase tracking-wide text-primary">
+          Coming soon
+        </span>
+        <DownloadButton size="lg" />
+        <p className="max-w-sm text-sm text-muted-foreground">
+          {siteConfig.name} isn&apos;t available to download yet. Join the Discord
+          to hear the moment it launches — {siteConfig.platformNote} first.
+        </p>
+      </div>
+    );
+  }
+
   // Hydration snapshot + Windows visitors get the prominent primary download.
   if (platform === "windows") {
     return (

@@ -8,6 +8,7 @@ import { track as vercelTrack } from "@vercel/analytics";
  */
 export type AnalyticsEvent =
   | "download_click"
+  | "coming_soon_click"
   | "pricing_view"
   | "docs_view"
   | "newsletter_signup"

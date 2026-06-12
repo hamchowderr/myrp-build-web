@@ -6,6 +6,7 @@ import { Button, buttonVariants } from "@/components/ui/button";
 import { siteConfig } from "@/lib/site";
 import { track } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
+import { DiscordIcon } from "@/components/social-icons";
 import type { VariantProps } from "class-variance-authority";
 
 // Windows logo (Simple Icons glyph, 24×24, currentColor) — the proper mark for
@@ -22,6 +23,12 @@ type Props = {
   className?: string;
   children?: React.ReactNode;
   showIcon?: boolean;
+  /**
+   * Label to show while the site is in the pre-launch `comingSoon` state.
+   * Independent of `children` (the live-download label) so the launch flip
+   * doesn't drag a coming-soon label into the real Download button.
+   */
+  comingSoonLabel?: string;
 } & VariantProps<typeof buttonVariants>;
 
 export function DownloadButton({
@@ -30,7 +37,26 @@ export function DownloadButton({
   variant = "default",
   size = "default",
   showIcon = true,
+  comingSoonLabel,
 }: Props) {
+  // Pre-launch: the download isn't available yet. Send people to Discord for
+  // launch news instead of the (not-yet-published) installer.
+  if (siteConfig.comingSoon) {
+    return (
+      <Button asChild variant={variant} size={size} className={className}>
+        <a
+          href={siteConfig.discordUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={() => track("coming_soon_click", { source: "cta" })}
+        >
+          {showIcon && <DiscordIcon className="size-4" />}
+          {comingSoonLabel ?? "Join Discord for launch"}
+        </a>
+      </Button>
+    );
+  }
+
   return (
     <Button asChild variant={variant} size={size} className={className}>
       <a
