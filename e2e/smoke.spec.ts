@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { siteConfig } from "../src/lib/site";
 
 // Smoke coverage of the conversion funnel and key routes. No backend/AI surface
 // exists on this static site, so there is no Supertest/AIMock tier — these E2E
@@ -17,8 +18,14 @@ test("pricing shows the source-derived tiers, no checkout", async ({ page }) => 
   await expect(page.getByText("$15/mo")).toBeVisible();
   await expect(page.getByText("$25/mo")).toBeVisible();
   await expect(page.getByText("$60/mo")).toBeVisible();
-  // every plan CTA is a download link (subscribe happens in the app)
-  await expect(page.getByRole("link", { name: /get pro/i })).toBeVisible();
+  // Each plan has a CTA, never an in-browser checkout (subscribe happens in the
+  // app). While the pre-launch coming-soon gate is on, those CTAs point at
+  // Discord ("Join Discord for launch"); after launch they become "Get <plan>"
+  // download links. Assert whichever matches the current gate state.
+  const ctaName = siteConfig.comingSoon
+    ? /join discord for launch/i
+    : /get pro/i;
+  await expect(page.getByRole("link", { name: ctaName }).first()).toBeVisible();
 });
 
 test("download page loads", async ({ page }) => {

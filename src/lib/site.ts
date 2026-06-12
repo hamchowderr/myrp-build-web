@@ -11,6 +11,11 @@ export const siteConfig = {
   url: "https://myrp.build",
   ogImageAlt: "myRP.build — the ox-native FiveM resource builder",
 
+  // Pre-launch gate. While true, every Download CTA becomes a "coming soon"
+  // state that points at Discord instead of the installer, and /download shows
+  // a coming-soon page. Flip to false at launch to re-enable real downloads.
+  comingSoon: true,
+
   // TODO(open-question: download artifact source) — point at the published
   // installer (GitHub Releases or a hosted, signed asset). Windows-first at launch.
   downloadUrl: "https://github.com/hamchowderr/myrp-build/releases/latest",
