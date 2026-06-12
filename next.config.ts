@@ -1,8 +1,8 @@
 import type { NextConfig } from "next";
-import createMDX from "@next/mdx";
+import { createMDX as createFumaMDX } from "fumadocs-mdx/next";
 
 const nextConfig: NextConfig = {
-  pageExtensions: ["ts", "tsx", "md", "mdx"],
+  pageExtensions: ["ts", "tsx"],
   images: {
     remotePatterns: [
       { protocol: "https", hostname: "images.unsplash.com" },
@@ -10,6 +10,7 @@ const nextConfig: NextConfig = {
   },
 };
 
-const withMDX = createMDX({});
+// All MDX (docs + blog) is owned by fumadocs-mdx via content collections.
+const withFumaMDX = createFumaMDX({});
 
-export default withMDX(nextConfig);
+export default withFumaMDX(nextConfig);

@@ -58,9 +58,15 @@ export function PlatformAwareDownload({ className }: { className?: string }) {
         </span>
         <DownloadButton size="lg" />
         <p className="max-w-sm text-sm text-muted-foreground">
-          {siteConfig.name} isn&apos;t available to download yet. Join the Discord
-          to hear the moment it launches — {siteConfig.platformNote} first.
+          {siteConfig.name} isn&apos;t available to download yet — it&apos;s a{" "}
+          {siteConfig.platformNote} app, launching soon. Join the Discord, or get
+          an email the moment it&apos;s ready:
         </p>
+        <div className="w-full max-w-sm">
+          <div className="flex justify-center">
+            <NewsletterForm />
+          </div>
+        </div>
       </div>
     );
   }
