@@ -1,0 +1,55 @@
+export const metadata = {
+  title: "Docs — Overview",
+  description:
+    "What myRP.build is, how the prompt-to-resource model works, and what you need before you start.",
+};
+
+# myRP.build Documentation
+
+myRP.build is a Windows desktop app that turns a plain-English description into a complete, production-ready **ox_overextended** FiveM resource — written straight into your server's `resources/[local]/` folder and loaded for you.
+
+No copy-paste. No boilerplate. No wrong framework.
+
+## How it works
+
+You describe what you want in a sentence. myRP.build generates the entire resource — manifest, server logic, client logic, shared config, and SQL when the feature needs it — following real ox_overextended conventions, then writes it directly to your server and loads it.
+
+```text
+"a carwash at the Sandy Shores garage that charges $50"
+        │
+        ▼
+  myRP.build
+        │
+        ▼
+resources/[local]/carwash/
+  ├─ fxmanifest.lua
+  ├─ config.lua
+  ├─ client.lua
+  └─ server.lua
+```
+
+## ox_overextended only
+
+myRP.build targets the Overextended ecosystem exclusively. There is no ESX or QBCore support — by design. Every generation is built against:
+
+- **ox_core** — player, character, and account data
+- **ox_lib** — UI, callbacks, zones, and shared utilities
+- **ox_inventory** — items and stashes
+- **ox_target** — interaction targeting
+- **oxmysql** — database access
+
+Generated resources use `fx_version 'cerulean'` and keep all authoritative logic on the server.
+
+## Prerequisites
+
+Before you generate anything, make sure you have:
+
+- A **running FiveM server** with the ox_overextended stack installed (ox_core, ox_lib, ox_inventory, ox_target, oxmysql).
+- **Windows 10/11 (64-bit)** to run the desktop app.
+- Access to your server's `resources/[local]/` folder on the same machine (or a mapped path).
+
+## Next steps
+
+- [Install myRP.build](/docs/installation) and launch it for the first time.
+- [Generate your first resource](/docs/first-generation).
+- [Download the app](/download).

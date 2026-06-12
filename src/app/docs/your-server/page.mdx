@@ -1,0 +1,45 @@
+export const metadata = {
+  title: "Docs — Pointing at Your Server",
+  description:
+    "Point myRP.build at your server's resources/[local]/ folder, and learn how generated resources are named and loaded.",
+};
+
+# Pointing at Your Server
+
+myRP.build writes resources directly into your FiveM server. To do that, it needs to know where your server lives.
+
+## Set your resources folder
+
+In the app, choose your server's `resources/[local]/` directory. This is the folder myRP.build writes every generated resource into.
+
+```text
+your-fivem-server/
+  ├─ server.cfg
+  └─ resources/
+      ├─ [ox]/          -- ox_core, ox_lib, ox_inventory, ...
+      └─ [local]/       -- ◀ point myRP.build here
+          ├─ carwash/
+          └─ heal-command/
+```
+
+The `[local]` folder (a cfx.re resource group) is the conventional home for your own server-specific resources. myRP.build keeps all generations together there.
+
+> The app must be able to read and write this path. If your server runs in a container or on another box, map the resources folder to a local path first.
+
+## How resources are named
+
+Generated resources use **lowercase-hyphenated** names derived from your prompt:
+
+| Prompt idea            | Resource folder         |
+| ---------------------- | ----------------------- |
+| A carwash zone         | `carwash`               |
+| A /heal command        | `heal-command`          |
+| Player-owned ATMs      | `player-atms`           |
+
+This matches cfx.re resource-naming conventions and keeps `ensure` lines predictable.
+
+## How resources are loaded
+
+You never edit `server.cfg` by hand. When a generation completes, myRP.build writes the folder into `[local]/` and ensures it is loaded on your server. The resource is ready to test in-game without any manual config changes.
+
+If something doesn't appear, see [Troubleshooting](/docs/troubleshooting).
