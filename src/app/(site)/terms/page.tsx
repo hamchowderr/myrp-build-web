@@ -12,6 +12,7 @@ export const metadata: Metadata = {
   description:
     "The terms for using the myRP.build website. These cover the website only; the desktop app has its own separate terms and EULA.",
   robots: { index: true },
+  alternates: { canonical: "/terms" },
 };
 
 export default function TermsPage() {

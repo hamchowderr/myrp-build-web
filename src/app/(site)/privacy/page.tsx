@@ -12,6 +12,7 @@ export const metadata: Metadata = {
   description:
     "How the myRP.build website handles your information — what we collect, what we don't, and your privacy rights. This policy covers the website only; the desktop app has its own terms.",
   robots: { index: true },
+  alternates: { canonical: "/privacy" },
 };
 
 export default function PrivacyPage() {

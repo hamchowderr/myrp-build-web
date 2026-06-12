@@ -12,6 +12,7 @@ export const metadata: Metadata = {
   title: "Download",
   description:
     "Download myRP.build — the ox_overextended FiveM resource builder. Windows-first desktop app. Describe a resource in plain English and it writes and loads it on your server.",
+  alternates: { canonical: "/download" },
 };
 
 const steps = [

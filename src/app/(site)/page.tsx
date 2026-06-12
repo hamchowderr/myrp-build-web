@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, Wand2, Server, Zap, ShieldCheck } from "lucide-react";
@@ -16,6 +17,17 @@ import { Compare } from "@/components/sections/compare";
 import { ForStudios } from "@/components/sections/for-studios";
 import { PricingTable } from "@/components/sections/pricing-table";
 import { Showcase } from "@/components/sections/showcase";
+import { Faq } from "@/components/sections/faq";
+import { JsonLd } from "@/components/json-ld";
+import {
+  organizationSchema,
+  websiteSchema,
+  softwareApplicationSchema,
+} from "@/lib/structured-data";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
 
 const benefits = [
   {
@@ -47,6 +59,14 @@ const benefits = [
 export default function Home() {
   return (
     <>
+      <JsonLd
+        data={[
+          organizationSchema(),
+          websiteSchema(),
+          softwareApplicationSchema(),
+        ]}
+      />
+
       {/* ── Hero (photo + Ken Burns + parallax) ──────────────── */}
       {/* `dark` keeps this photographic band dark in both themes (light text
           on a night-city photo stays legible). */}
@@ -199,6 +219,9 @@ export default function Home() {
           </p>
         </div>
       </section>
+
+      {/* ── FAQ (buyer objections + FAQPage schema) ──────────── */}
+      <Faq />
 
       {/* ── Final CTA (parallax photo band) ──────────────────── */}
       <section className="dark relative overflow-hidden bg-background py-28 text-foreground sm:py-36">

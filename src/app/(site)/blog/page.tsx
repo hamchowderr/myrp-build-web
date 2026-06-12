@@ -10,6 +10,7 @@ export const metadata: Metadata = {
   description:
     "Guides and tutorials for building ox_overextended FiveM resources — ox_core, ox_lib, ox_inventory, ox_target — and getting your roleplay server ready for the GTA 6 window.",
   robots: { index: true },
+  alternates: { canonical: "/blog" },
 };
 
 // Format an ISO date (YYYY-MM-DD) for display without timezone drift.
