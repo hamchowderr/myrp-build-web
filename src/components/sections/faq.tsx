@@ -24,11 +24,11 @@ const faqs: FaqItem[] = [
   },
   {
     q: "Do I have to install ox_overextended myself?",
-    a: "No. myRP.build installs the ox stack for you. You bring a FiveM server and a MySQL database; the app handles the ox resources and the wiring.",
+    a: "No. myRP.build installs the ox stack and sets up the database for you. You bring a FiveM server; the app handles the ox resources and the wiring.",
   },
   {
     q: "What do I need to run it?",
-    a: "A FiveM server (FXServer) and a MySQL or MariaDB database. myRP.build is a Windows 10/11 (64-bit) desktop app that points at your server's resources folder.",
+    a: "Just a FiveM server (FXServer). myRP.build is a Windows 10/11 (64-bit) desktop app that points at your server's resources folder — it sets up the ox stack and the database for you, so there's no database to bring or configure.",
   },
   {
     q: "Is there a free tier?",
@@ -40,7 +40,7 @@ const faqs: FaqItem[] = [
   },
   {
     q: "Does it run on macOS or Linux?",
-    a: "No. myRP.build is a Windows 10/11 (64-bit) desktop app. Run it on a Windows machine that can reach your server's resources folder.",
+    a: "Today myRP.build is a Windows 10/11 (64-bit) desktop app. Linux support is coming soon. For now, run it on a Windows machine that can reach your server's resources folder.",
   },
 ];
 

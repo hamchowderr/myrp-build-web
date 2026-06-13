@@ -9,7 +9,7 @@ ox_overextended only — `ox_core`, `ox_lib`, `ox_inventory`, `ox_target`, `oxmy
 
 ### Do I have to install ox_overextended myself?
 
-No. myRP.build installs the ox stack (`ox_lib`, `oxmysql`, `ox_core`, `ox_inventory`, and others on demand) for you. You bring a FiveM server and a database; the app handles ox. See [What you need](/docs).
+No. myRP.build installs the ox stack (`ox_lib`, `oxmysql`, `ox_core`, `ox_inventory`, and others on demand) for you, and sets up the database too. You just bring a FiveM server; the app handles ox. See [What you need](/docs).
 
 ### Do I have to edit `server.cfg`?
 
@@ -17,7 +17,7 @@ No. myRP.build writes the resource, loads it live, and adds the `ensure` line fo
 
 ### Does it touch my database?
 
-Yes — when a feature needs tables, the app runs the SQL against your database automatically, as long as your `mysql_connection_string` is in `server.cfg`. See [Database & Items](/docs/database).
+Yes — the database is set up and managed for you. When a feature needs tables, the app runs the SQL automatically, so the tables exist by the time the resource loads. No setup, no connection string to configure. See [Database & Items](/docs/database).
 
 ### Does it create my inventory items?
 
@@ -53,7 +53,7 @@ No. It generates code (Lua, NUI, SQL), not game assets. See [What It Can & Can't
 
 ### Does it run on macOS or Linux?
 
-No. myRP.build is a Windows 10/11 (64-bit) desktop app. Run it on a Windows machine that can reach your server's resources folder.
+Today myRP.build is a Windows 10/11 (64-bit) desktop app, with Linux support coming soon. For now, run it on a Windows machine that can reach your server's resources folder.
 
 ### My resource didn't load — what now?
 
