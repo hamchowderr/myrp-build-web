@@ -3,15 +3,16 @@ import { createElement } from "react";
 import { ArrowLeft } from "lucide-react";
 
 import { siteConfig } from "@/lib/site";
-import { ThemeToggle } from "@/components/theme-toggle";
+import { DocsThemeToggle } from "@/components/theme-toggle";
 
 /**
  * Shared options for the Fumadocs /docs subtree. The docs route has no site
  * header (it lives outside the (site) group), so all nav lives in the Fumadocs
  * sidebar: the title links home, an explicit "Back to site" link makes the way
- * out obvious, and the site's ThemeToggle sits in the sidebar header where a
- * theme switch is conventionally expected. Fumadocs' own theme switch is
- * disabled — next-themes owns light/dark globally.
+ * out obvious, and a docs-styled theme toggle (DocsThemeToggle, matched to
+ * Fumadocs' own ghost nav buttons) sits in the nav slot where a theme switch
+ * is conventionally expected. Fumadocs' own theme switch is disabled —
+ * next-themes owns light/dark globally.
  */
 export function baseOptions(): BaseLayoutProps {
   return {
@@ -22,7 +23,7 @@ export function baseOptions(): BaseLayoutProps {
       // top navbar) and in the mobile subnav. ThemeToggle is a self-contained
       // 'use client' control, so the client boundary is crossed at render —
       // this module stays server-safe.
-      children: createElement(ThemeToggle),
+      children: createElement(DocsThemeToggle),
     },
     links: [
       {
