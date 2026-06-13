@@ -27,7 +27,7 @@ resources/[local]/carwash/
 
 ## ox_overextended only
 
-myRP.build targets the Overextended ecosystem exclusively. There is no ESX or QBCore support — by design. Every generation is built against:
+myRP.build is built only for the Overextended (ox) ecosystem — no ESX or QBCore, by design. Every resource it writes is built against:
 
 - **ox_core** — player, character, and account data
 - **ox_lib** — UI, callbacks, zones, and shared utilities
@@ -39,11 +39,11 @@ Generated resources use `fx_version 'cerulean'` and keep all authoritative logic
 
 ## What you need
 
-myRP.build installs the ox stack **for you** — you don't set up `ox_core`, `ox_lib`, `ox_inventory`, `ox_target`, or `oxmysql` by hand. What you bring is a server for it to build on:
+myRP.build installs the ox stack **for you** — you don't set up `ox_core`, `ox_lib`, `ox_inventory`, `ox_target`, or `oxmysql` by hand — and sets up the database too. What you bring is a server for it to build on:
 
 - **Windows 10/11 (64-bit)** to run the desktop app.
-- A **FiveM server** (FXServer) — point the app at one you already run, or have it scaffold a fresh server folder. myRP.build installs the ox_overextended stack onto it for you. The server's folder needs to be reachable on the same machine (or a mapped path).
-- A **MySQL/MariaDB database** for that server, with the connection string and your cfx.re license key set in `server.cfg` — the same database your FiveM server uses.
+- A **FiveM server** (FXServer) — point the app at one you already run, or have it scaffold a fresh server folder. myRP.build installs the ox_overextended stack onto it and sets up the database for you. The server's folder needs to be reachable on the same machine (or a mapped path).
+- Your **cfx.re license key** set in `server.cfg`. That's it — there's no database to provision or connection string to configure; myRP.build handles that.
 
 ## Next steps
 

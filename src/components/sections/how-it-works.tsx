@@ -5,7 +5,7 @@ const steps = [
     n: "01",
     title: "Describe it in the app",
     detail:
-      "myRP.build is a Windows app, not a website. Open it, point it at your server once, and tell it what you want in plain English — like chatting with a developer who already knows your build.",
+      "Open myRP.build, point it at your server once, and tell it what you want in plain English — like chatting with a developer who already knows your build.",
   },
   {
     n: "02",
@@ -22,7 +22,7 @@ const steps = [
 ];
 
 const pillars = [
-  { icon: MonitorDown, label: "A real Windows app" },
+  { icon: MonitorDown, label: "Runs on your Windows desktop" },
   { icon: FolderInput, label: "Writes straight to your server" },
   { icon: ScanSearch, label: "Reads your server first" },
   { icon: BadgeCheck, label: "Checks the code before it's done" },

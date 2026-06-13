@@ -41,24 +41,17 @@ export function SiteHeader() {
 
         <div className="ml-auto flex items-center gap-2">
           <ThemeToggle />
-          {/* While coming-soon, the primary CTA already points to Discord —
-              drop the redundant standalone glyph to avoid two Discord marks. */}
-          {!siteConfig.comingSoon && (
-            <a
-              href={siteConfig.discordUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Join our Discord"
-              className="flex size-9 items-center justify-center rounded-md border border-border/70 bg-surface/40 text-muted-foreground transition-colors hover:border-primary/50 hover:text-primary"
-            >
-              <DiscordIcon className="size-4" />
-            </a>
-          )}
-          <DownloadButton
-            size="sm"
-            comingSoonLabel="Coming soon"
-            className="hidden md:inline-flex"
+          {/* Single, persistent Discord entry point for the nav. */}
+          <a
+            href={siteConfig.discordUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Join our Discord"
+            className="flex size-9 items-center justify-center rounded-md border border-border/70 bg-surface/40 text-muted-foreground transition-colors hover:border-primary/50 hover:text-primary"
           >
+            <DiscordIcon className="size-4" />
+          </a>
+          <DownloadButton size="sm" className="hidden md:inline-flex">
             Download
           </DownloadButton>
           <MobileNav />

@@ -7,7 +7,7 @@ myRP.build is subscription-based, metered by **generations**. Your plan and usag
 
 ## What counts as a generation
 
-**Every message that starts a build counts as one generation** — including refinements and attempts that error out. There's no deduplication for retries.
+**Every message that starts a build counts as one generation** — including refinements and attempts that error out. Retries and corrections count the same as any other build.
 
 That's the practical reason to be [specific in your first prompt](/docs/writing-prompts): a precise prompt usually costs fewer generations than a vague one you have to correct over several rounds.
 

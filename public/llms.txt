@@ -2,7 +2,7 @@
 
 > myRP.build is a Windows desktop app that builds GTA-style (FiveM) roleplay servers for you. Describe what you want in plain English — shops, jobs, cars, gangs — and it writes a complete ox_overextended resource and loads it straight onto your FiveM server. No coding required.
 
-myRP.build targets the ox_overextended (ox) stack only — `ox_core`, `ox_lib`, `ox_inventory`, `ox_target`, and `oxmysql`. It does not support ESX, QBCore, or QBox, by design. The app installs the ox stack for you; you bring a FiveM server (FXServer) and a MySQL/MariaDB database. It is a Windows 10/11 (64-bit) desktop application. Free tier: 10 generations per month after sign-in; paid plans are Starter ($15/mo), Pro ($25/mo), and Studio ($60/mo). Made by Otaku Solutions. The product is currently pre-launch (coming soon).
+myRP.build targets the ox_overextended (ox) stack only — `ox_core`, `ox_lib`, `ox_inventory`, `ox_target`, and `oxmysql`. It does not support ESX, QBCore, or QBox, by design. The app installs the ox stack and sets up the database for you; you just bring a FiveM server (FXServer) — there's no database to provide or configure. It can also version your entire server, including the live economy and player data, so you can snapshot before a change and roll the whole world back — something no other FiveM builder does. It is a Windows 10/11 (64-bit) desktop application today, with Linux support coming soon. Free tier: 10 generations per month after sign-in; paid plans are Starter ($15/mo), Pro ($25/mo), and Studio ($60/mo). Made by Otaku Solutions. The product is currently pre-launch (coming soon).
 
 ## Pages
 - [Home](https://myrp.build/): What it does, how it works, and pricing.

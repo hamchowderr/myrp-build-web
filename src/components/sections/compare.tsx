@@ -1,4 +1,5 @@
-import { Boxes, BadgeCheck, FileCode2, Wand2 } from "lucide-react";
+import Image from "next/image";
+import { Boxes, BadgeCheck, FileCode2, Wand2, History } from "lucide-react";
 
 // GitHub logo (Simple Icons glyph) — lucide-react dropped brand icons.
 function GithubIcon(props: React.SVGProps<SVGSVGElement>) {
@@ -43,6 +44,13 @@ export function Compare() {
       <div className="mx-auto max-w-5xl px-4 sm:px-6">
         {/* ── ox-only headline ─────────────────────────────────── */}
         <div className="mx-auto mb-12 max-w-2xl text-center reveal">
+          <Image
+            src="/ox-overextended.png"
+            alt="Overextended (ox) logo"
+            width={72}
+            height={72}
+            className="mx-auto mb-5 size-16"
+          />
           <span className="font-mono text-xs uppercase tracking-[0.2em] text-primary">
             Built for one framework. On purpose.
           </span>
@@ -76,6 +84,24 @@ export function Compare() {
             </div>
           ))}
 
+          {/* Featured: version & roll back the whole server + economy */}
+          <div className="reveal flex gap-4 rounded-xl border border-primary/40 bg-surface/50 p-6 glow-cyan sm:col-span-2">
+            <span className="flex size-11 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
+              <History className="size-5" />
+            </span>
+            <div>
+              <h3 className="text-lg font-semibold">
+                Version your whole server — economy and all
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                Snapshot your entire server, including the live economy and
+                player data — not just the code. Try a risky change, and if it
+                doesn&apos;t land, roll the whole world back to where it was. No
+                other builder does this.
+              </p>
+            </div>
+          </div>
+
           {/* Featured: GitHub backup integration */}
           <div className="reveal flex gap-4 rounded-xl border border-primary/40 bg-surface/50 p-6 glow-cyan sm:col-span-2">
             <span className="flex size-11 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
@@ -87,8 +113,7 @@ export function Compare() {
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                 Connect a GitHub repo and myRP.build backs your server&apos;s
-                resources up to it — your work is versioned and you can restore
-                it any time, on any machine.
+                resources up to it — restore it any time, on any machine.
               </p>
             </div>
           </div>

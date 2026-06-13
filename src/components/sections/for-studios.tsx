@@ -48,10 +48,10 @@ export function ForStudios() {
             ?
           </h2>
           <p className="mt-4 text-lg text-muted-foreground">
-            Most of this industry is studios, agencies, and freelancers building
-            servers for clients — not one person tinkering on a hobby. myRP.build
-            is built for that too: bring your team into one workspace, share a
-            plan, and ship more client work to a consistent standard.
+            Whether you&apos;re a solo freelancer or a full studio, building
+            servers for clients is real work — and myRP.build is built for it.
+            Bring your whole team into one workspace, share a single plan, and
+            take on more client builds without ever dropping your standard.
           </p>
         </div>
 

@@ -59,8 +59,8 @@ export function PlatformAwareDownload({ className }: { className?: string }) {
         <DownloadButton size="lg" />
         <p className="max-w-sm text-sm text-muted-foreground">
           {siteConfig.name} isn&apos;t available to download yet — it&apos;s a{" "}
-          {siteConfig.platformNote} app, launching soon. Join the Discord, or get
-          an email the moment it&apos;s ready:
+          {siteConfig.platformNote} app, launching soon. Get an email the moment
+          it&apos;s ready:
         </p>
         <div className="w-full max-w-sm">
           <div className="flex justify-center">
@@ -96,8 +96,8 @@ export function PlatformAwareDownload({ className }: { className?: string }) {
         <div className="space-y-1">
           <p className="font-semibold">Windows only for now</p>
           <p className="text-sm text-muted-foreground">
-            {siteConfig.name} is a Windows desktop app. Mac/Linux aren&apos;t
-            supported yet.
+            {siteConfig.name} is a Windows desktop app. Linux support is coming
+            soon.
           </p>
         </div>
       </div>

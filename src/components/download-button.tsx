@@ -6,7 +6,6 @@ import { Button, buttonVariants } from "@/components/ui/button";
 import { siteConfig } from "@/lib/site";
 import { track } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
-import { DiscordIcon } from "@/components/social-icons";
 import type { VariantProps } from "class-variance-authority";
 
 // Windows logo (Simple Icons glyph, 24×24, currentColor) — the proper mark for
@@ -39,20 +38,20 @@ export function DownloadButton({
   showIcon = true,
   comingSoonLabel,
 }: Props) {
-  // Pre-launch: the download isn't available yet. Send people to Discord for
-  // launch news instead of the (not-yet-published) installer.
+  // Pre-launch: there's no installer to download yet, so the button is a
+  // plain, disabled "Coming soon" state — Windows icon, no link. Discord
+  // lives in its own dedicated links so it isn't repeated on every CTA.
   if (siteConfig.comingSoon) {
     return (
-      <Button asChild variant={variant} size={size} className={className}>
-        <a
-          href={siteConfig.discordUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          onClick={() => track("coming_soon_click", { source: "cta" })}
-        >
-          {showIcon && <DiscordIcon className="size-4" />}
-          {comingSoonLabel ?? "Join Discord for launch"}
-        </a>
+      <Button
+        variant={variant}
+        size={size}
+        className={className}
+        disabled
+        aria-disabled="true"
+      >
+        {showIcon && <WindowsIcon className="size-4" />}
+        {comingSoonLabel ?? "Coming soon"}
       </Button>
     );
   }
