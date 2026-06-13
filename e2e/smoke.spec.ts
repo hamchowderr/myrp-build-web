@@ -19,13 +19,13 @@ test("pricing shows the source-derived tiers, no checkout", async ({ page }) => 
   await expect(page.getByText("$25/mo")).toBeVisible();
   await expect(page.getByText("$60/mo")).toBeVisible();
   // Each plan has a CTA, never an in-browser checkout (subscribe happens in the
-  // app). While the pre-launch coming-soon gate is on, those CTAs point at
-  // Discord ("Join Discord for launch"); after launch they become "Get <plan>"
-  // download links. Assert whichever matches the current gate state.
-  const ctaName = siteConfig.comingSoon
-    ? /join discord for launch/i
-    : /get pro/i;
-  await expect(page.getByRole("link", { name: ctaName }).first()).toBeVisible();
+  // app). While the pre-launch coming-soon gate is on, those CTAs are disabled
+  // "Coming soon" buttons; after launch they become "Get <plan>" download
+  // links. Assert whichever matches the current gate state.
+  const cta = siteConfig.comingSoon
+    ? page.getByRole("button", { name: /coming soon/i })
+    : page.getByRole("link", { name: /get pro/i });
+  await expect(cta.first()).toBeVisible();
 });
 
 test("download page loads", async ({ page }) => {
