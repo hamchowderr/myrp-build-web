@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { Boxes, BadgeCheck, FileCode2, Wand2, History } from "lucide-react";
 
 // GitHub logo (Simple Icons glyph) — lucide-react dropped brand icons.
@@ -43,6 +44,13 @@ export function Compare() {
       <div className="mx-auto max-w-5xl px-4 sm:px-6">
         {/* ── ox-only headline ─────────────────────────────────── */}
         <div className="mx-auto mb-12 max-w-2xl text-center reveal">
+          <Image
+            src="/ox-overextended.png"
+            alt="Overextended (ox) logo"
+            width={72}
+            height={72}
+            className="mx-auto mb-5 size-16"
+          />
           <span className="font-mono text-xs uppercase tracking-[0.2em] text-primary">
             Built for one framework. On purpose.
           </span>
