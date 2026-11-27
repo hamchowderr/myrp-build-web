@@ -54,6 +54,9 @@
 # - linear.api_key  → use LINEAR_API_KEY env var instead
 # - github.token    → use GITHUB_TOKEN env var instead
 
-dolt.shared-server: true
+dolt.shared-server: false
 
 sync.remote: "chowderr/myrp_build_web"
+
+sync:
+    remote: chowderr/myrp_build_web
