@@ -4,13 +4,14 @@ import Image from "next/image";
 import { ArrowRight, Wand2, Server, Zap, ShieldCheck } from "lucide-react";
 
 import { siteConfig } from "@/lib/site";
-import { examples } from "@/data/examples";
 import { plans } from "@/data/plans";
 import { heroImage, showcase } from "@/lib/images";
 import { Button } from "@/components/ui/button";
 import { DownloadButton, DiscordLink } from "@/components/download-button";
 import { DiscordIcon } from "@/components/social-icons";
-import { ChatDemo } from "@/components/sections/chat-demo";
+import { AppVideo, AppWindow } from "@/components/media/app-video";
+import { RealApp } from "@/components/sections/real-app";
+import { heroLoop } from "@/lib/app-media";
 import { CityLights } from "@/components/sections/city-lights";
 import { HowItWorks } from "@/components/sections/how-it-works";
 import { Compare } from "@/components/sections/compare";
@@ -143,7 +144,12 @@ export default function Home() {
             className="mt-14 w-full opacity-0 [animation:rise-in_0.8s_ease-out_forwards]"
             style={{ animationDelay: "420ms" }}
           >
-            <ChatDemo examples={examples} />
+            <AppWindow className="mx-auto max-w-xl text-left">
+              <AppVideo {...heroLoop} ambient />
+            </AppWindow>
+            <p className="mt-3 text-xs text-foreground/70">
+              The real app, mid-build. Not a mockup.
+            </p>
           </div>
         </div>
       </section>
@@ -183,6 +189,9 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* ── Real recording of a build ────────────────────────── */}
+      <RealApp />
 
       {/* ── How it actually works (substance) ────────────────── */}
       <HowItWorks />
